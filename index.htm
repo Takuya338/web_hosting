@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <div id="userInfo">ログインユーザー情報がここに表示されます...</div>
+
+<script type="text/javascript">
+function getCurrentUsername() {
+    // SharePointのREST APIエンドポイントにリクエストを送信
+    fetch('/_api/SP.UserProfiles.PeopleManager/GetMyProperties', {
+        headers: {
+            'Accept': 'application/json;odata=verbose'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const username = data.d.DisplayName;
+        document.getElementById('userInfo').textContent = 'ようこそ、' + username + 'さん！';
+    })
+    .catch(error => {
+        console.error('Error fetching user info:', error);
+        document.getElementById('userInfo').textContent = 'ユーザー情報の取得に失敗しました。';
+    });
+}
+
+// ページ読み込み時に実行
+getCurrentUsername();
+</script>
+
+</body>
+</html>
